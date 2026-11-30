@@ -900,6 +900,48 @@
         </form>
       </div>
 
+      <!-- MODAL STEP EN: англомовна заявка (30.11.2026). Лише імʼя та email,
+           іде в SendPulse (список «22:22 Toronto · site (EN)»), а не в
+           Google-таблицю. Telegram і телефон для англомовних не збираємо.
+           Українська версія сайту працює як раніше. -->
+      <div id="modal-step-en" class="hidden space-y-4">
+        <div id="en-form-wrap" class="space-y-4">
+          <div class="space-y-1.5 pr-6">
+            <span class="text-[16px] font-bold text-app-rose block">New cities</span>
+            <h3 class="text-[24px] sm:text-[28px] font-extrabold text-app-espresso tracking-tight">
+              Be the first to know
+            </h3>
+            <p class="text-[15px] font-medium text-app-brown leading-[1.5]">
+              22:22 is a friendship app for women, now in Kyiv. Leave your name and email, and we&#8217;ll write when it opens in your city.
+            </p>
+          </div>
+          <form id="en-form" onsubmit="handleEnSubmit(event)" class="space-y-3 pt-1">
+            <div>
+              <label for="en-name" class="block text-[15px] font-semibold text-app-brown mb-1">Your name</label>
+              <input type="text" id="en-name" required autocomplete="given-name" placeholder="Emma" class="w-full h-[54px] px-5 rounded-[18px] bg-app-bg border-[1.5px] border-app-border text-app-espresso placeholder-[#A69A96] text-[17px] font-semibold focus:outline-none focus:bg-white focus:border-app-espresso transition-colors">
+            </div>
+            <div>
+              <label for="en-email" class="block text-[15px] font-semibold text-app-brown mb-1">Email <span class="text-app-rose">*</span></label>
+              <input type="email" id="en-email" required autocomplete="email" placeholder="emma@email.com" class="w-full h-[54px] px-5 rounded-[18px] bg-app-bg border-[1.5px] border-app-border text-app-espresso placeholder-[#A69A96] text-[17px] font-semibold focus:outline-none focus:bg-white focus:border-app-espresso transition-colors">
+            </div>
+            <p class="text-[13px] text-app-muted leading-[1.5]">
+              We&#8217;ll email you about the launch. You can unsubscribe anytime. <a href="privacy.html" class="underline hover:text-app-espresso">Privacy Policy</a>
+            </p>
+            <button type="submit" id="btn-en-submit" class="w-full py-3 px-5 rounded-full bg-app-espresso hover:bg-black text-app-bg text-[17px] font-bold transition-colors flex items-center justify-center gap-2 cursor-pointer">
+              <span>Notify me</span>
+              <span>→</span>
+            </button>
+          </form>
+        </div>
+        <div id="en-success" class="hidden text-center space-y-3 py-4">
+          <div class="w-10 h-10 mx-auto rounded-full bg-app-bgsubtle flex items-center justify-center text-app-espresso font-semibold">✓</div>
+          <h3 class="text-[24px] font-extrabold text-app-espresso">Almost there!</h3>
+          <p class="text-[15px] font-medium text-app-brown leading-[1.5] max-w-sm mx-auto">
+            Check your inbox and confirm your email. Then you&#8217;re on the list.
+          </p>
+        </div>
+      </div>
+
     </div>
   </div>
 
@@ -1419,8 +1461,17 @@
       const modal = document.getElementById('join-modal');
       if (!modal) return;
 
-      // Reset modal views to initial question
-      showModalStep('location');
+      // Reset modal views to initial question. Англомовним — одразу проста
+      // форма в SendPulse (див. modal-step-en).
+      if (currentLang === 'en') {
+        const wrap = document.getElementById('en-form-wrap');
+        const ok = document.getElementById('en-success');
+        if (wrap) wrap.classList.remove('hidden');
+        if (ok) ok.classList.add('hidden');
+        showModalStep('en');
+      } else {
+        showModalStep('location');
+      }
       modal.classList.remove('hidden');
       document.body.style.overflow = 'hidden';
     }
@@ -1441,6 +1492,8 @@
       if (stepDevice) stepDevice.classList.toggle('hidden', stepKey !== 'device');
       if (stepKyivAndroid) stepKyivAndroid.classList.toggle('hidden', stepKey !== 'kyiv-android');
       if (stepOtherCity) stepOtherCity.classList.toggle('hidden', stepKey !== 'other-city');
+      const stepEn = document.getElementById('modal-step-en');
+      if (stepEn) stepEn.classList.toggle('hidden', stepKey !== 'en');
     }
 
     function handleLocationChoice(isKyiv) {
@@ -1648,6 +1701,41 @@
           navigator.sendBeacon(GOOGLE_SCRIPT_URL, params);
         } catch (e) {}
       }
+    }
+
+    // Англомовні заявки — у SendPulse (30.11.2026). Проста форма SendPulse
+    // сама надсилає лист «підтверди email» (подвійна згода, як вимагає
+    // канадський CASL). Дані — лише в тілі запиту (POST), не в адресі.
+    const SENDPULSE_FORM_URL = "https://login.sendpulse.com/forms/simple/u/eyJ1c2VyX2lkIjo5NDEzMDEzLCJhZGRyZXNzX2Jvb2tfaWQiOjg4ODk5MywibGFuZyI6ImVuIn0=";
+    const SENDPULSE_SENDER = "YW5hc3Rhc2lhQHR3ZW50eXR3bzIyLmFwcA==";
+
+    function handleEnSubmit(event) {
+      event.preventDefault();
+      const name = (document.getElementById('en-name')?.value || '').trim();
+      const email = (document.getElementById('en-email')?.value || '').trim();
+      const btn = document.getElementById('btn-en-submit');
+      if (!name || !email) return;
+      if (btn) btn.disabled = true;
+      // Справжня відправка форми в приховану рамку. Тихий fetch SendPulse
+      // відбиває (403, перевірено 30.11.2026), а звичайну форму приймає.
+      let frame = document.getElementById('sp-frame');
+      if (!frame) {
+        frame = document.createElement('iframe');
+        frame.id = 'sp-frame'; frame.name = 'sp-frame'; frame.style.display = 'none';
+        document.body.appendChild(frame);
+      }
+      const f = document.createElement('form');
+      f.method = 'post'; f.action = SENDPULSE_FORM_URL; f.target = 'sp-frame'; f.style.display = 'none';
+      for (const [k, v] of Object.entries({ name, email, sender: SENDPULSE_SENDER })) {
+        const i = document.createElement('input');
+        i.type = 'hidden'; i.name = k; i.value = v; f.appendChild(i);
+      }
+      document.body.appendChild(f);
+      f.submit();
+      f.remove();
+      if (btn) btn.disabled = false;
+      document.getElementById('en-form-wrap')?.classList.add('hidden');
+      document.getElementById('en-success')?.classList.remove('hidden');
     }
 
     window.addEventListener('DOMContentLoaded', () => {
