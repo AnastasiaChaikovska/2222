@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#F9F6F1">
-  <title>Підтримка та турбота — 22:22</title>
+  <title>Підтримка — 22:22</title>
   
   <link rel="icon" href="favicon">
   <link rel="shortcut icon" href="favicon">
@@ -130,8 +130,8 @@
           <span>←</span>
           <span id="back-home-label">На головну</span>
         </a>
-        <h1 id="page-title" class="text-3xl sm:text-4xl font-semibold text-app-espresso tracking-tight">Підтримка та турбота</h1>
-        <p id="page-subtitle" class="text-sm text-app-brown mt-2">Маєте запитання щодо закритої Beta, хочете оновити контактні дані або маєте ідею для покращення сервісу? Ми на зв'язку.</p>
+        <h1 id="page-title" class="text-3xl sm:text-4xl font-semibold text-app-espresso tracking-tight">Підтримка</h1>
+        <p id="page-subtitle" class="text-sm text-app-brown mt-2">Щось не працює, є питання чи ідея? Напиши нам — відповідаємо на ту саму пошту, з якої прийшов лист.</p>
       </div>
 
       <!-- Contact channel -->
@@ -141,11 +141,11 @@
             ✉
           </div>
           <div>
-            <div id="email-card-label" class="text-xs uppercase tracking-wider text-app-muted font-medium">Офіційна пошта</div>
-            <h3 id="email-card-title" class="font-semibold text-lg text-app-espresso">Email підтримки</h3>
+            <div id="email-card-label" class="text-xs uppercase tracking-wider text-app-muted font-medium">Пошта підтримки</div>
+            <h3 id="email-card-title" class="font-semibold text-lg text-app-espresso">Напиши нам</h3>
           </div>
         </div>
-        <p id="email-card-desc" class="text-xs sm:text-sm text-app-brown leading-relaxed">Для будь-яких запитань щодо закритої Beta, оновлення контактних даних або відгуків.</p>
+        <p id="email-card-desc" class="text-xs sm:text-sm text-app-brown leading-relaxed">Обовʼязково вкажи свій нікнейм у 22:22. У застосунку немає ні пошти, ні телефону, тож лише за нікнеймом ми знайдемо твій акаунт. У листі вже є рядок для нього.</p>
         <div class="pt-1">
           <a href="mailto:support@twentytwo22.app" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-app-espresso text-white text-xs sm:text-sm font-medium hover:bg-black transition-colors">
             <span>support@twentytwo22.app</span>
@@ -157,23 +157,7 @@
       <!-- FAQ Section -->
       <div class="p-6 sm:p-8 rounded-3xl bg-app-card border border-app-border space-y-4">
         <h2 id="faq-title" class="font-semibold text-xl text-app-espresso">Часті запитання</h2>
-        
-        <div class="space-y-4 text-xs sm:text-sm text-app-brown">
-          <div class="space-y-1">
-            <h3 id="faq-q1" class="font-semibold text-app-espresso">Коли почнеться відкриття доступів?</h3>
-            <p id="faq-a1" class="leading-relaxed">Ми відкриваємо доступ невеликими когортами в Києві. Запрошення та персональне посилання на додаток прийдуть на вказаний вами email.</p>
-          </div>
-
-          <div class="border-t border-app-border/60 pt-3 space-y-1">
-            <h3 id="faq-q2" class="font-semibold text-app-espresso">Чи платна Beta-версія?</h3>
-            <p id="faq-a2" class="leading-relaxed">Ні. Усі перші учасниці списку очікування отримують повний доступ до бети абсолютно безкоштовно. Найактивніші тестувальниці отримають довічний безкоштовний доступ.</p>
-          </div>
-
-          <div class="border-t border-app-border/60 pt-3 space-y-1">
-            <h3 id="faq-q3" class="font-semibold text-app-espresso">Як змінити або видалити свої контакти?</h3>
-            <p id="faq-a3" class="leading-relaxed">Просто напишіть нам листа на support@twentytwo22.app з тієї самої електронної адреси, і ми оновимо або видалимо ваш запис.</p>
-          </div>
-        </div>
+        <div id="faq-list" class="text-xs sm:text-sm text-app-brown"></div>
       </div>
 
     </div>
@@ -202,48 +186,65 @@
   </footer>
 
   <script>
+    const A = 'target="_blank" rel="noopener" class="text-app-espresso underline font-medium"';
+    const P = 'class="text-app-espresso underline font-medium"';
     const i18n = {
       ua: {
-        title: "Підтримка та турбота — 22:22",
-        heading: "Підтримка та турбота",
-        subtitle: "Маєте запитання щодо закритої Beta, хочете оновити контактні дані або маєте ідею для покращення сервісу? Ми на зв'язку.",
+        title: "Підтримка — 22:22",
+        heading: "Підтримка",
+        subtitle: "Щось не працює, є питання чи ідея? Напиши нам — відповідаємо на ту саму пошту, з якої прийшов лист.",
         back: "На головну",
-        emailLabel: "Офіційна пошта",
-        emailTitle: "Email підтримки",
-        emailDesc: "Для будь-яких запитань щодо закритої Beta, оновлення контактних даних або відгуків.",
+        emailLabel: "Пошта підтримки",
+        emailTitle: "Напиши нам",
+        emailDesc: "Обовʼязково вкажи свій нікнейм у 22:22. У застосунку немає ні пошти, ні телефону, тож лише за нікнеймом ми знайдемо твій акаунт. У листі вже є рядок для нього.",
         faqTitle: "Часті запитання",
-        q1: "Коли почнеться відкриття доступів?",
-        a1: "Ми відкриваємо доступ невеликими когортами в Києві. Запрошення та персональне посилання на додаток прийдуть на вказаний вами email.",
-        q2: "Чи платна Beta-версія?",
-        a2: "Ні. Усі перші учасниці списку очікування отримують повний доступ до бети абсолютно безкоштовно. Найактивніші тестувальниці отримають довічний безкоштовний доступ.",
-        q3: "Як змінити або видалити свої контакти?",
-        a3: "Просто напишіть нам листа на support@twentytwo22.app з тієї самої електронної адреси, і ми оновимо або видалимо ваш запис."
+        faq: [
+          ["Як працює 22:22?", "Щовечора о 22:22 за часом твого міста ти бачиш одну жінку, чиї відповіді анкети збіглися з твоїми. Якщо ви обидві хочете познайомитись, відкривається розмова. Знайомства складаються між жінками з одного міста."],
+          ["Чому сьогодні немає знайомства?", "Щоб отримати знайомство, впишись у розіграш до 22:22. Буває, що серед вписаних немає жінки, яка підходить тобі за віком і анкетою, — тоді причину видно на головному екрані, а наступного вечора розіграш буде знову."],
+          ["Забула пароль", "Якщо в профілі привʼязано Apple ID, увійди через «Увійти з Apple». Якщо ні — напиши нам зі своїм нікнеймом. Ми поставимо кілька питань про акаунт, щоб переконатися, що це справді ти, і допоможемо."],
+          ["Хтось поводиться неприйнятно", "У профілі й у розмові є «Поскаржитись» і «Заблокувати». Кожну скаргу розглядає людина. Якщо йдеться про погрози, насильство чи шахрайство — звертайся в поліцію (в Україні — 102, у Канаді — 911) і напиши нам."],
+          ["Покупки й повернення коштів", "Оплата йде через App Store. Не бачиш покупку — натисни «Відновити покупки» на екрані покупки. Скасувати підписку: Параметри iPhone → твоє імʼя → Підписки. Повернути кошти можна через Apple: <a href=\"https://reportaproblem.apple.com\" " + A + ">reportaproblem.apple.com</a>."],
+          ["Як видалити акаунт?", "У застосунку: Профіль → Видалити акаунт. Якщо не можеш увійти — напиши нам зі своїм нікнеймом. Що відбувається з даними, описано в <a href=\"privacy.html\" " + P + ">політиці конфіденційності</a>."],
+          ["Чи є 22:22 на Android?", "Поки лише на iPhone. Щоб дізнатися першою про Android чи твоє місто, залиш заявку в <a href=\"index.html#waitlist-section\" " + P + ">списку очікування</a>."]
+        ]
       },
       en: {
-        title: "Support & Care — 22:22",
-        heading: "Support & Care",
-        subtitle: "Questions about the private beta, need to update your email entry, or have a thought to share? We are here.",
+        title: "Support — 22:22",
+        heading: "Support",
+        subtitle: "Something not working, a question or an idea? Write to us — we reply to the address your email came from.",
         back: "Back to Home",
-        emailLabel: "Official Channel",
-        emailTitle: "Support Email",
-        emailDesc: "For any inquiries regarding private beta testing, data updates, or feedback.",
-        faqTitle: "Frequently Asked Questions",
-        q1: "When will invites be sent?",
-        a1: "We are rolling out invites in small cohorts across Kyiv. Your invite and app download link will be delivered directly to your email.",
-        q2: "Is the beta free?",
-        a2: "Yes. All early members receive access to the private beta completely free of charge. Active feedback participants receive lifetime access.",
-        q3: "How can I update or remove my submission?",
-        a3: "Simply send an email to support@twentytwo22.app from your registered address, and we will update or erase your record immediately."
+        emailLabel: "Support email",
+        emailTitle: "Write to us",
+        emailDesc: "Please include your 22:22 username. The app has no email or phone number, so your username is the only way we can find your account. The email already has a line for it.",
+        faqTitle: "Frequently asked questions",
+        faq: [
+          ["How does 22:22 work?", "Every evening at 22:22 local time you see one woman whose questionnaire answers match yours. If you both want to meet, a conversation opens. Introductions happen between women from the same city."],
+          ["Why is there no introduction today?", "To get an introduction, join the draw before 22:22. Sometimes none of the women who joined fit your age range and answers — the home screen then shows the reason, and there’s a new draw the next evening."],
+          ["I forgot my password", "If your profile has an Apple ID linked, use “Sign in with Apple”. If not, write to us with your username. We’ll ask a few questions about your account to make sure it’s really you, and help you get back in."],
+          ["Someone is behaving badly", "Every profile and conversation has Report and Block. Each report is reviewed by a person. For threats, violence or fraud, contact the police (in Canada — 911, in Ukraine — 102) and write to us."],
+          ["Purchases and refunds", "Payments go through the App Store. Can’t see a purchase? Tap “Restore purchases” on the purchase screen. To cancel a subscription: iPhone Settings → your name → Subscriptions. Refunds are handled by Apple: <a href=\"https://reportaproblem.apple.com\" " + A + ">reportaproblem.apple.com</a>."],
+          ["How do I delete my account?", "In the app: Profile → Delete account. If you can’t log in, write to us with your username. What happens to your data is described in the <a href=\"privacy.html\" " + P + ">privacy policy</a>."],
+          ["Is 22:22 on Android?", "Not yet — iPhone only. To hear first about Android or your city, join the <a href=\"index.html#waitlist-section\" " + P + ">waitlist</a>."]
+        ]
       }
     };
 
+    function renderFaq(items) {
+      const list = document.getElementById('faq-list');
+      list.innerHTML = items.map(function (qa, i) {
+        return '<div class="' + (i ? 'border-t border-app-border/60 pt-3 mt-3 ' : '') + 'space-y-1">' +
+          '<h3 class="font-semibold text-app-espresso">' + qa[0] + '</h3>' +
+          '<p class="leading-relaxed">' + qa[1] + '</p></div>';
+      }).join('');
+    }
+
     function setLanguage(lang) {
       document.documentElement.lang = lang === 'ua' ? 'uk' : 'en';
-      document.getElementById('btn-lang-ua').className = lang === 'ua' 
-        ? "px-3 py-1 rounded-full font-medium transition-all bg-app-espresso text-white" 
+      document.getElementById('btn-lang-ua').className = lang === 'ua'
+        ? "px-3 py-1 rounded-full font-medium transition-all bg-app-espresso text-white"
         : "px-3 py-1 rounded-full font-medium transition-all text-app-muted hover:text-app-espresso";
-      document.getElementById('btn-lang-en').className = lang === 'en' 
-        ? "px-3 py-1 rounded-full font-medium transition-all bg-app-espresso text-white" 
+      document.getElementById('btn-lang-en').className = lang === 'en'
+        ? "px-3 py-1 rounded-full font-medium transition-all bg-app-espresso text-white"
         : "px-3 py-1 rounded-full font-medium transition-all text-app-muted hover:text-app-espresso";
 
       const data = i18n[lang];
@@ -255,13 +256,10 @@
       document.getElementById('email-card-title').textContent = data.emailTitle;
       document.getElementById('email-card-desc').textContent = data.emailDesc;
       document.getElementById('faq-title').textContent = data.faqTitle;
-      document.getElementById('faq-q1').textContent = data.q1;
-      document.getElementById('faq-a1').textContent = data.a1;
-      document.getElementById('faq-q2').textContent = data.q2;
-      document.getElementById('faq-a2').textContent = data.a2;
-      document.getElementById('faq-q3').textContent = data.q3;
-      document.getElementById('faq-a3').textContent = data.a3;
+      renderFaq(data.faq);
     }
+
+    renderFaq(i18n.ua.faq);
   </script>
   <script src="support-mail.js"></script>
 </body>
