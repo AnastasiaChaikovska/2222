@@ -266,7 +266,7 @@
             Стеж за 22:22 у соцмережах
           </h2>
           <p id="social-sec-desc" class="text-[15px] sm:text-[17px] font-medium text-app-brown leading-[1.5] max-w-xl mx-auto">
-            Ми постійно додаємо новий функціонал, готуємо версію на Android та плануємо запуски в нових містах і країнах. Підписуйся, щоб першою дізнаватися про апдейти, тестувати фічі та впливати на продукт.
+            Ми постійно додаємо новий функціонал та плануємо запуски в нових містах і країнах. Підписуйся, щоб першою дізнаватися про апдейти, тестувати фічі та впливати на продукт.
           </p>
         </div>
 
@@ -311,7 +311,7 @@
               <div class="space-y-1.5">
                 <h3 class="text-[22px] font-extrabold text-app-espresso">Threads</h3>
                 <p id="social-card-th-desc" class="text-[15px] sm:text-[17px] font-medium text-app-brown leading-[1.5]">
-                  Швидкі апдейти в реальному часі, новини про статус релізу на Android, відкриті обговорення ідей та прямий звʼязок із командою: пиши, що варто покращити.
+                  Швидкі апдейти в реальному часі, новини про нові версії, відкриті обговорення ідей та прямий звʼязок із командою: пиши, що варто покращити.
                 </p>
               </div>
             </div>
@@ -562,7 +562,7 @@
               Спробуй 22:22 однією з перших.
             </h2>
             <p id="sec6-desc" class="text-[17px] sm:text-[18px] font-medium text-app-brown max-w-md mx-auto leading-relaxed">
-              Застосунок уже працює для iOS у Києві та Київській області. Якщо ти з іншого міста або маєш Android — приєднуйся, і ми повідомимо тебе, щойно відкриємо доступ.
+              Застосунок уже працює на iPhone й Android у Києві та Київській області. Якщо ти з іншого міста — приєднуйся, і ми повідомимо тебе, щойно відкриємо доступ.
             </p>
           </div>
 
@@ -702,7 +702,7 @@
                     <span>Threads</span>
                     <span class="text-app-muted text-[10px]">↗</span>
                   </div>
-                  <div class="text-[10px] text-app-muted mt-0.5">Швидкі апдейти та статус Android</div>
+                  <div class="text-[10px] text-app-muted mt-0.5">Швидкі апдейти та новини</div>
                 </div>
               </a>
             </div>
@@ -775,7 +775,7 @@
             Який у тебе телефон?
           </h3>
           <p id="modal-device-desc" class="text-[15px] sm:text-[17px] font-medium text-app-brown leading-[1.5]">
-            Версія для iPhone вже доступна в App Store, а версію на Android ми зараз фіналізуємо.
+            Версія для iPhone — в App Store, для Android — у Google Play.
           </p>
         </div>
 
@@ -794,56 +794,20 @@
             <span class="text-sm font-semibold bg-white/20 px-3 py-1.5 rounded-full group-hover:translate-x-0.5 transition-transform">Відкрити ↗</span>
           </button>
 
-          <!-- Android Option -> Android Waitlist Form -->
-          <button onclick="handleKyivDeviceChoice('android')" class="w-full p-4 rounded-[22px] border-[1.5px] border-app-border bg-app-card hover:bg-app-bgsubtle/60 text-left transition-all flex items-center justify-between group cursor-pointer">
+          <!-- Android Option -> Direct Google Play (з 22.12.2026) -->
+          <button onclick="handleKyivDeviceChoice('android')" class="w-full p-4 rounded-[22px] border-2 border-app-espresso bg-app-card hover:bg-app-bgsubtle/60 text-left transition-all flex items-center justify-between group cursor-pointer">
             <div class="flex items-center gap-3.5">
               <svg class="w-7 h-7 text-[#3DDC84] flex-shrink-0" viewBox="0 0 24 24" fill="currentColor">
                 <path d="M17.523 15.3414c-.5511 0-.9993-.4486-.9993-.9997s.4482-.9993.9993-.9993c.551 0 .9993.4482.9993.9993.0001.5511-.4483.9997-.9993.9997m-11.046 0c-.5511 0-.9993-.4486-.9993-.9997s.4482-.9993.9993-.9993c.5511 0 .9993.4482.9993.9993 0 .5511-.4482.9997-.9993.9997m11.4045-6.02l1.9973-3.4592a.416.416 0 00-.1521-.5676.416.416 0 00-.5676.1521l-2.0223 3.503C15.5902 8.4116 13.8533 8.1 12 8.1s-3.5902.3116-5.1368.8497L4.8409 5.4467a.4161.4161 0 00-.5677-.1521.4157.4157 0 00-.1521.5676l1.9973 3.4592C2.6889 11.1867.3432 14.6589 0 18.761h24c-.3432-4.1021-2.6889-7.5743-6.1185-9.4396"/>
               </svg>
               <div>
                 <div class="font-semibold text-app-espresso text-sm sm:text-base leading-tight">Android</div>
-                <div class="text-xs text-app-muted mt-0.5">У розробці • Залиш контакти для релізу</div>
+                <div class="text-xs text-app-muted mt-0.5">Вже доступний для завантаження в Києві</div>
               </div>
             </div>
-            <span class="text-lg text-app-muted group-hover:translate-x-1 transition-transform">→</span>
+            <span class="text-sm font-semibold text-app-espresso bg-app-bgsubtle px-3 py-1.5 rounded-full group-hover:translate-x-0.5 transition-transform">Відкрити ↗</span>
           </button>
         </div>
-      </div>
-
-      <!-- MODAL STEP 2B: Android Form (for Kyiv) -->
-      <div id="modal-step-kyiv-android" class="hidden space-y-4">
-        <button onclick="backToDeviceStep()" class="text-[15px] font-bold text-app-brown hover:text-app-espresso inline-flex items-center gap-1.5 cursor-pointer">
-          <span>←</span>
-          <span>Назад до вибору</span>
-        </button>
-
-        <div class="space-y-1.5 pr-6">
-          <div class="flex items-center gap-2">
-            <span class="text-[16px] font-bold text-app-rose">Київ та область</span>
-            <span class="text-[10px] font-medium text-app-rose bg-app-roselight px-2 py-0.5 rounded-full">Android</span>
-          </div>
-          <h3 class="text-[24px] sm:text-[28px] font-extrabold text-app-espresso tracking-tight">
-            Отримай посилання першою
-          </h3>
-          <p class="text-[15px] font-medium text-app-brown leading-[1.5]">
-            Android-версія майже готова. Залиш контакти — надішлемо посилання на Google Play одразу після відкриття доступу в Києві.
-          </p>
-        </div>
-
-        <form id="kyiv-android-form" onsubmit="handleModalSubmit(event, 'kyiv-android')" class="space-y-3 pt-1">
-          <div>
-            <label for="kyiv-android-name" class="block text-[15px] font-semibold text-app-brown mb-1">Як до тебе звертатися</label>
-            <input type="text" id="kyiv-android-name" required placeholder="Оля" class="w-full h-[54px] px-5 rounded-[18px] bg-app-bg border-[1.5px] border-app-border text-app-espresso placeholder-[#A69A96] text-[17px] font-semibold focus:outline-none focus:bg-white focus:border-app-espresso transition-colors">
-          </div>
-          <div>
-            <label for="kyiv-android-email" class="block text-[15px] font-semibold text-app-brown mb-1">Email <span class="text-app-rose">*</span></label>
-            <input type="email" id="kyiv-android-email" required placeholder="olia@email.com" class="w-full h-[54px] px-5 rounded-[18px] bg-app-bg border-[1.5px] border-app-border text-app-espresso placeholder-[#A69A96] text-[17px] font-semibold focus:outline-none focus:bg-white focus:border-app-espresso transition-colors">
-          </div>
-          <button type="submit" id="btn-kyiv-android-submit" class="w-full py-3 px-5 rounded-full bg-app-espresso hover:bg-black text-app-bg text-[17px] font-bold transition-colors flex items-center justify-center gap-2 cursor-pointer">
-            <span>Повідомити мене про реліз на Android</span>
-            <span>→</span>
-          </button>
-        </form>
       </div>
 
       <!-- MODAL STEP 2C: Other City Waitlist Form -->
@@ -860,6 +824,9 @@
           </h3>
           <p class="text-[15px] font-medium text-app-brown leading-[1.5]">
             Зараз закрита бета триває в Києві та області. Напиши, звідки ти — ми відкриємо запуск у твоєму місті за кількістю заявок та надішлемо тобі доступ:
+          </p>
+          <p class="text-[15px] font-medium text-app-brown leading-[1.5]">
+            Живеш в Україні й маєш Android? Застосунок уже можна <a href="https://play.google.com/store/apps/details?id=app.twentytwo22&amp;referrer=utm_source%3Dsite%26utm_campaign%3Dother_city" target="_blank" rel="noopener" class="font-bold text-app-rose underline">встановити з Google Play</a>.
           </p>
         </div>
 
@@ -974,6 +941,7 @@
   <script>
     const avatarPhoto = "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=260&h=260&q=80";
     const APP_STORE_URL = "https://apps.apple.com/ua/app/22-22-friends/id6812477144";
+    const GOOGLE_PLAY_URL = "https://play.google.com/store/apps/details?id=app.twentytwo22&referrer=utm_source%3Dsite%26utm_campaign%3Djoin";
     const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycby9sxuLq6fq22dGlPU0fcp4opWKXi-Z9Dcltp2clT_fJQuWlblORLERhARBFHydgmgP/exec";
 
     let currentLang = 'ua';
@@ -1143,9 +1111,9 @@
         
         socialSecTag: "Бути в курсі • Спільнота 22:22",
         socialSecTitle: "Стеж за 22:22 у соцмережах",
-        socialSecDesc: "Ми постійно додаємо новий функціонал, готуємо версію на Android та плануємо запуски в нових містах і країнах. Підписуйся, щоб першою дізнаватися про апдейти, тестувати фічі та впливати на продукт.",
+        socialSecDesc: "Ми постійно додаємо новий функціонал та плануємо запуски в нових містах і країнах. Підписуйся, щоб першою дізнаватися про апдейти, тестувати фічі та впливати на продукт.",
         socialCardIgDesc: "Анонси великих релізів, запуск нових міст і країн, голосування за наступні фічі, секретні бонуси для користувачок та залаштунки створення проєкту.",
-        socialCardThDesc: "Швидкі апдейти в реальному часі, новини про статус релізу на Android, відкриті обговорення ідей та прямий звʼязок із командою: пиши, що варто покращити.",
+        socialCardThDesc: "Швидкі апдейти в реальному часі, новини про нові версії, відкриті обговорення ідей та прямий звʼязок із командою: пиши, що варто покращити.",
         btnFollowIg: "Підписатися в Instagram",
         btnFollowTh: "Читати в Threads",
 
@@ -1187,7 +1155,7 @@
         sec5Btn: "Доєднатися до 22:22",
 
         sec6Title: "Спробуй 22:22 однією з перших.",
-        sec6Desc: "Застосунок уже працює для iOS у Києві та Київській області. Якщо ти з іншого міста або маєш Android — приєднуйся, і ми повідомимо тебе, щойно відкриємо доступ.",
+        sec6Desc: "Застосунок уже працює на iPhone й Android у Києві та Київській області. Якщо ти з іншого міста — приєднуйся, і ми повідомимо тебе, щойно відкриємо доступ.",
         botBtnJoin: "Доєднатися",
         botFoot1: "Без спаму",
         botFoot2: "Тільки для жінок",
@@ -1212,9 +1180,9 @@
 
         socialSecTag: "Stay In The Loop • 22:22 Community",
         socialSecTitle: "Follow 22:22 on Social Media",
-        socialSecDesc: "We continuously roll out new features, prepare the Android release, and plan expansion to new cities and countries. Follow along to get early updates, test new tools, and shape the app.",
+        socialSecDesc: "We continuously roll out new features and plan expansion to new cities and countries. Follow along to get early updates, test new tools, and shape the app.",
         socialCardIgDesc: "Major update announcements, city & country expansion roadmap, feature voting, community perks, and behind-the-scenes building 22:22.",
-        socialCardThDesc: "Real-time dev updates, Android status drops, open discussions on future ideas, and a direct line to the team: tell us what to build next.",
+        socialCardThDesc: "Real-time dev updates, news about new versions, open discussions on future ideas, and a direct line to the team: tell us what to build next.",
         btnFollowIg: "Follow on Instagram",
         btnFollowTh: "Read on Threads",
 
@@ -1256,7 +1224,7 @@
         sec5Btn: "Join 22:22",
 
         sec6Title: "Try 22:22 among the first.",
-        sec6Desc: "The app is live on iOS in Kyiv & Kyiv Oblast. If you live in another city or have Android — join us and we will notify you upon launch.",
+        sec6Desc: "The app is live on iOS and Android in Kyiv & Kyiv Oblast. If you live in another city — join us and we will notify you upon launch.",
         botBtnJoin: "Join",
         botFoot1: "No spam",
         botFoot2: "Women only",
@@ -1485,12 +1453,10 @@
     function showModalStep(stepKey) {
       const stepLoc = document.getElementById('modal-step-location');
       const stepDevice = document.getElementById('modal-step-device');
-      const stepKyivAndroid = document.getElementById('modal-step-kyiv-android');
       const stepOtherCity = document.getElementById('modal-step-other-city');
 
       if (stepLoc) stepLoc.classList.toggle('hidden', stepKey !== 'location');
       if (stepDevice) stepDevice.classList.toggle('hidden', stepKey !== 'device');
-      if (stepKyivAndroid) stepKyivAndroid.classList.toggle('hidden', stepKey !== 'kyiv-android');
       if (stepOtherCity) stepOtherCity.classList.toggle('hidden', stepKey !== 'other-city');
       const stepEn = document.getElementById('modal-step-en');
       if (stepEn) stepEn.classList.toggle('hidden', stepKey !== 'en');
@@ -1506,10 +1472,6 @@
 
     function backToLocationStep() {
       showModalStep('location');
-    }
-
-    function backToDeviceStep() {
-      showModalStep('device');
     }
 
     function handleKyivDeviceChoice(platform) {
@@ -1529,8 +1491,9 @@
         window.open(APP_STORE_URL, '_blank');
         closeJoinFlow();
       } else {
-        // Open dedicated Android form
-        showModalStep('kyiv-android');
+        // Застосунок у Google Play з 22.12.2026 (лише Україна)
+        window.open(GOOGLE_PLAY_URL, '_blank');
+        closeJoinFlow();
       }
     }
 
@@ -1544,17 +1507,7 @@
       let sourceIndicator = '';
       let submitBtn = null;
 
-      if (flowType === 'kyiv-android') {
-        const nameEl = document.getElementById('kyiv-android-name');
-        const emailEl = document.getElementById('kyiv-android-email');
-        submitBtn = document.getElementById('btn-kyiv-android-submit');
-
-        name = nameEl ? nameEl.value.trim() : '';
-        email = emailEl ? emailEl.value.trim() : '';
-        modeIndicator = 'Київ / Київська область';
-        sourceIndicator = `Київ та область — Android (${joinSourceTrigger})`;
-
-      } else if (flowType === 'other-city') {
+      if (flowType === 'other-city') {
         const cityEl = document.getElementById('other-city-location');
         const nameEl = document.getElementById('other-city-username');
         const emailEl = document.getElementById('other-city-email');
